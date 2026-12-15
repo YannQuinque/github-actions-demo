@@ -9,13 +9,10 @@ jobs:
       - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
       - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
       - uses: actions/checkout@v4
-      - name: Vérifier le secret
+      - name: Lancer le script
         env:
           SECRET_API_TOKEN: ${{ secrets.SECRET_API_TOKEN }}
-        run: |
-          if [ -n "$SECRET_API_TOKEN" ]; then echo "Secret présent"; else echo "Secret absent"; fi
-          echo "Valeur : $SECRET_API_TOKEN"
-      - run: python3 job.py
+        run: python3 job.py
       - run: echo "Fichier généré par la pipeline le $(date)" > resultat.txt
       - run: cat resultat.txt
       - name: Upload Artifact

@@ -1,8 +1,6 @@
 name: GitHub Actions Demo
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
@@ -14,3 +12,9 @@ jobs:
       - run: python3 job.py
       - run: echo "Fichier généré par la pipeline le $(date)" > resultat.txt
       - run: cat resultat.txt
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mon-resultat
+          path: resultat.txt
+          retention-days: 5

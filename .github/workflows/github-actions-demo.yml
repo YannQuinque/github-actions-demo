@@ -12,3 +12,5 @@ jobs:
       - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
       - uses: actions/checkout@v4
       - run: python3 job.py
+      - run: echo "Fichier généré par la pipeline le $(date)" > resultat.txt
+      - run: cat resultat.txt

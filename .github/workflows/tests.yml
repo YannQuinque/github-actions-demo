@@ -14,8 +14,11 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Installer pytest
-        run: pip install pytest
+      - name: Installer les outils
+        run: pip install pytest mypy
+
+      - name: Vérifier le typage
+        run: mypy .
 
       - name: Lancer les tests
         run: pytest

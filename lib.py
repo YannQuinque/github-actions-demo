@@ -1,2 +1,2 @@
-def average(values):
-    return sum(values)
+def average(values: list) -> float:
+    return sum(values) / len(values)
